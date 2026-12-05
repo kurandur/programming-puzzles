@@ -39,10 +39,10 @@ fn is_match(
     true
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let cells: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let word_chars: Vec<char> = SEARCH_WORD.chars().collect();
-    let mut word_count = 0;
+    let mut word_count: u32 = 0;
     for i in 0..cells.len() {
         for j in 0..cells[i].len() {
             for direction in DIRECTIONS {
@@ -60,7 +60,7 @@ pub fn part_one(input: &str) -> u32 {
         }
     }
 
-    word_count
+    word_count.to_string()
 }
 
 const FORWARD_MAS: &str = "MAS";
@@ -69,7 +69,7 @@ const BACKWARD_MAS: &str = "SAM";
 const DIAGONAL_DIRECTIONS: [[[i8; 2]; 3]; 2] =
     [[[-1, -1], [0, 0], [1, 1]], [[-1, 1], [0, 0], [1, -1]]];
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let cells: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let mut count = 0;
     let height = cells.len();
@@ -83,7 +83,7 @@ pub fn part_two(input: &str) -> u32 {
         }
     }
 
-    count as u32
+    count.to_string()
 }
 
 fn check_diagonal(grid: &[Vec<char>], x: usize, y: usize) -> bool {

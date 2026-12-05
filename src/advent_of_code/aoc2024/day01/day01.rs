@@ -4,7 +4,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut left = Vec::new();
     let mut right = Vec::new();
 
@@ -26,10 +26,11 @@ pub fn part_one(input: &str) -> u32 {
         .map(|(l, r)| l - r)
         .collect::<Vec<u32>>()
         .into_iter()
-        .sum()
+        .sum::<u32>()
+        .to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut left = Vec::new();
     let mut right = Vec::new();
     let mut sum: u32 = 0;
@@ -49,7 +50,7 @@ pub fn part_two(input: &str) -> u32 {
         sum = sum + score;
     }
 
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]

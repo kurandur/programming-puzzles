@@ -19,7 +19,7 @@ pub fn check_safety(numbers: &Vec<u32>) -> bool {
     return false;
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut safe_reports: u32 = 0;
     for line in input.lines() {
         let numbers: Vec<u32> = line
@@ -30,10 +30,10 @@ pub fn part_one(input: &str) -> u32 {
             safe_reports = safe_reports + 1
         }
     }
-    safe_reports
+    safe_reports.to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut safe_reports: u32 = 0;
     for line in input.lines() {
         let numbers: Vec<u32> = line
@@ -54,7 +54,7 @@ pub fn part_two(input: &str) -> u32 {
         }
     }
 
-    safe_reports
+    safe_reports.to_string()
 }
 
 #[cfg(test)]

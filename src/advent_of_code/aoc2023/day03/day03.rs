@@ -60,7 +60,7 @@ pub fn is_part_number(
     return false;
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut sum = 0;
     let cells: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let mut i = 0;
@@ -85,7 +85,7 @@ pub fn part_one(input: &str) -> u32 {
         i += 1;
     }
 
-    sum
+    sum.to_string()
 }
 
 pub fn gear_ratio(cells: &Vec<Vec<char>>, position: [usize; 2]) -> Option<u32> {
@@ -115,7 +115,7 @@ pub fn gear_ratio(cells: &Vec<Vec<char>>, position: [usize; 2]) -> Option<u32> {
     return None;
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut sum = 0;
     let cells: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let mut i = 0;
@@ -133,7 +133,7 @@ pub fn part_two(input: &str) -> u32 {
         j = 0;
         i += 1;
     }
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]

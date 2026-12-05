@@ -43,7 +43,7 @@ fn reorder_update(update: &[u16], rules: &HashMap<u16, Vec<u16>>) -> Vec<u16> {
     reordered
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let (rules_string, updates_string) = {
         let mut parts = input.split("\n\n");
         let rules_string = parts.next().unwrap_or_default();
@@ -80,10 +80,10 @@ pub fn part_one(input: &str) -> u32 {
         }
     }
 
-    result
+    result.to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let (rules_string, updates_string) = {
         let mut parts = input.split("\n\n");
         let rules_string = parts.next().unwrap_or_default();
@@ -125,7 +125,7 @@ pub fn part_two(input: &str) -> u32 {
         }
     }
 
-    result
+    result.to_string()
 }
 
 #[cfg(test)]

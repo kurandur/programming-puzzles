@@ -4,7 +4,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let mut guard_position = [0, 0];
     let mut guard_direction = [0, 0];
@@ -51,7 +51,7 @@ pub fn part_one(input: &str) -> u32 {
         }
     }
 
-    visited_cells.len() as u32
+    visited_cells.len().to_string()
 }
 
 fn get_index(direction: [isize; 2], position: [usize; 2], grid_width: usize) -> usize {
@@ -109,7 +109,7 @@ fn does_guard_loop(
     }
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let mut guard_position = [0, 0];
     let mut guard_direction = [0, 0];
@@ -162,7 +162,7 @@ pub fn part_two(input: &str) -> u32 {
     guard_position = start_position;
     guard_direction = start_direction;
 
-    let mut loop_count = 0;
+    let mut loop_count: u32 = 0;
 
     for &[i, j] in visited_cells.iter() {
         if grid[i][j] == '.' && [i, j] != start_position {
@@ -176,7 +176,7 @@ pub fn part_two(input: &str) -> u32 {
         }
     }
 
-    loop_count
+    loop_count.to_string()
 }
 
 #[cfg(test)]

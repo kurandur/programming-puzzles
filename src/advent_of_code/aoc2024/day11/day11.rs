@@ -4,7 +4,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u64 {
+pub fn part_one(input: String) -> String {
     let numbers = input
         .split_whitespace()
         .map(|chunk| chunk.parse::<u64>().unwrap())
@@ -16,10 +16,10 @@ pub fn part_one(input: &str) -> u64 {
     for n in numbers {
         sum += count(n, 3, &mut memo);
     }
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(input: &str) -> u64 {
+pub fn part_two(input: String) -> String {
     let numbers = input
         .split_whitespace()
         .map(|chunk| chunk.parse::<u64>().unwrap())
@@ -32,7 +32,7 @@ pub fn part_two(input: &str) -> u64 {
         sum += count(n, 75, &mut memo);
     }
 
-    sum
+    sum.to_string()
 }
 
 /*

@@ -19,7 +19,7 @@ pub fn generator(input: &str) -> PuzzleInput {
     PuzzleInput { ranges }
 }
 
-pub fn part_one(input: PuzzleInput) -> u64 {
+pub fn part_one(input: PuzzleInput) -> String {
     input
         .ranges
         .into_iter()
@@ -28,10 +28,11 @@ pub fn part_one(input: PuzzleInput) -> u64 {
             let string = x.to_string();
             string.len() % 2 == 0 && string[0..string.len() / 2] == string[string.len() / 2..]
         })
-        .sum()
+        .sum::<u64>()
+        .to_string()
 }
 
-pub fn part_two(input: PuzzleInput) -> u64 {
+pub fn part_two(input: PuzzleInput) -> String {
     input
         .ranges
         .into_iter()
@@ -52,7 +53,8 @@ pub fn part_two(input: PuzzleInput) -> u64 {
 
             false
         })
-        .sum()
+        .sum::<u64>()
+        .to_string()
 }
 
 #[cfg(test)]
@@ -62,6 +64,6 @@ mod tests {
     #[test]
     fn test_part_one() {
         let test_input = "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124";
-        assert_eq!(part_one(generator(test_input)), 1227775554);
+        assert_eq!(part_one(generator(test_input)), "1227775554");
     }
 }

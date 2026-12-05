@@ -4,10 +4,10 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut sum: u32 = 0;
     let regex = Regex::new(r"(mul\(\d+,\d+\))").unwrap();
-    for regex_match in regex.find_iter(input) {
+    for regex_match in regex.find_iter(&input) {
         let (a, b): (u32, u32) = regex_match
             .as_str()
             .replace("mul(", "")
@@ -17,16 +17,16 @@ pub fn part_one(input: &str) -> u32 {
             .unwrap();
         sum = sum + (a * b);
     }
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut sum: u32 = 0;
     // more regex
     let regex = Regex::new(r"(mul\((\d+),(\d+)\)|do\(\)|don't\(\))").unwrap();
 
     let mut do_flag = true;
-    for regex_match in regex.find_iter(input) {
+    for regex_match in regex.find_iter(&input) {
         //println!("match: {}", regex_match.as_str());
         match regex_match.as_str() {
             "do()" => do_flag = true,
@@ -45,7 +45,7 @@ pub fn part_two(input: &str) -> u32 {
             }
         }
     }
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]

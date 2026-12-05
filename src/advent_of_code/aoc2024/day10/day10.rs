@@ -9,7 +9,7 @@ pub fn generator(input: &str) -> Vec<Vec<u8>> {
         .collect()
 }
 
-pub fn part_one(grid: Vec<Vec<u8>>) -> u32 {
+pub fn part_one(grid: Vec<Vec<u8>>) -> String {
     let mut total_count = 0;
 
     for (x, row) in grid.iter().enumerate() {
@@ -21,7 +21,7 @@ pub fn part_one(grid: Vec<Vec<u8>>) -> u32 {
         }
     }
 
-    total_count as u32
+    total_count.to_string()
 }
 
 fn traverse(grid: &Vec<Vec<u8>>, start_x: usize, start_y: usize) -> u32 {
@@ -57,7 +57,7 @@ fn traverse(grid: &Vec<Vec<u8>>, start_x: usize, start_y: usize) -> u32 {
     count
 }
 
-pub fn part_two(grid: Vec<Vec<u8>>) -> u32 {
+pub fn part_two(grid: Vec<Vec<u8>>) -> String {
     let mut total_rating = 0;
     let rows = grid.len();
     let cols = grid[0].len();
@@ -99,7 +99,7 @@ pub fn part_two(grid: Vec<Vec<u8>>) -> u32 {
         }
     }
 
-    total_rating
+    total_rating.to_string()
 }
 
 #[cfg(test)]

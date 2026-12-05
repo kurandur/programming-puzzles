@@ -48,7 +48,7 @@ const MAX_RED: u32 = 12;
 const MAX_GREEN: u32 = 13;
 const MAX_BLUE: u32 = 14;
 
-pub fn part_one(input: Vec<Game>) -> u32 {
+pub fn part_one(input: Vec<Game>) -> String {
     let sum: u32 = input
         .iter()
         .filter(|game| {
@@ -59,10 +59,10 @@ pub fn part_one(input: Vec<Game>) -> u32 {
         .map(|game| game.number)
         .sum();
 
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(input: Vec<Game>) -> u32 {
+pub fn part_two(input: Vec<Game>) -> String {
     let mut sum: u32 = 0;
     for game in input {
         let mut max_red = 0;
@@ -82,7 +82,7 @@ pub fn part_two(input: Vec<Game>) -> u32 {
         }
         sum += max_red * max_blue * max_green;
     }
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]

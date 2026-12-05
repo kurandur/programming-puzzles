@@ -1,13 +1,10 @@
-use std::{
-    collections::{HashMap, HashSet},
-    u32,
-};
+use std::collections::{HashMap, HashSet};
 
 pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
     let mut antennas: HashMap<char, Vec<(i32, i32)>> = HashMap::new();
@@ -46,14 +43,14 @@ pub fn part_one(input: &str) -> u32 {
         }
     }
 
-    antinodes.len() as u32
+    antinodes.len().to_string()
 }
 
 fn check_bounds((x, y): (i32, i32), rows: i32, cols: i32) -> bool {
     x >= 0 && x < cols && y >= 0 && y < rows
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
     let mut antennas: HashMap<char, Vec<(i32, i32)>> = HashMap::new();
@@ -99,7 +96,7 @@ pub fn part_two(input: &str) -> u32 {
             }
         }
     }
-    antinodes.len() as u32
+    antinodes.len().to_string()
 }
 
 #[cfg(test)]

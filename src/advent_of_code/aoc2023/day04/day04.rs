@@ -31,7 +31,7 @@ pub fn generator(input: &str) -> Vec<Card> {
     cards
 }
 
-pub fn part_one(cards: Vec<Card>) -> u32 {
+pub fn part_one(cards: Vec<Card>) -> String {
     let mut sum = 0;
     for card in cards {
         let numbers: HashSet<_> = card
@@ -43,10 +43,10 @@ pub fn part_one(cards: Vec<Card>) -> u32 {
             sum += (2 as u32).pow(numbers.len().wrapping_sub(1) as u32)
         }
     }
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(cards: &Vec<Card>) -> u32 {
+pub fn part_two(cards: Vec<Card>) -> String {
     let mut card_counts = vec![1; cards.len()];
     for (i, card) in cards.iter().enumerate() {
         let matching_numbers: HashSet<_> = card
@@ -63,7 +63,7 @@ pub fn part_two(cards: &Vec<Card>) -> u32 {
             card_counts[x] += card_counts[i];
         }
     }
-    card_counts.iter().sum()
+    card_counts.iter().sum::<u32>().to_string()
 }
 
 #[cfg(test)]

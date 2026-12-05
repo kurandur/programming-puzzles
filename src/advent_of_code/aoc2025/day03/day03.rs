@@ -4,7 +4,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut sum: u32 = 0;
     for line in input.lines() {
         let mut max = 0;
@@ -22,10 +22,10 @@ pub fn part_one(input: &str) -> u32 {
         }
         sum += max as u32
     }
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(input: &str) -> u64 {
+pub fn part_two(input: String) -> String {
     let mut sum: u64 = 0;
 
     for line in input.lines() {
@@ -57,7 +57,7 @@ pub fn part_two(input: &str) -> u64 {
         sum += max_val;
     }
 
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]
@@ -71,6 +71,6 @@ mod tests {
 234234234234278
 818181911112111
 ";
-        assert_eq!(part_one(&generator(test_input)), 357);
+        assert_eq!(part_one(generator(test_input)), "357");
     }
 }

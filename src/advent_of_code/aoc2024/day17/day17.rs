@@ -257,7 +257,7 @@ pub fn part_one(mut computer: Computer) -> String {
         .join(",")
 }
 
-pub fn part_two(computer: Computer) -> u32 {
+pub fn part_two(computer: Computer) -> String {
     // Lets fucking bruteforce this!!!!!!!
     let target_output = computer.get_program_string();
     println!("{}", target_output);
@@ -274,6 +274,7 @@ pub fn part_two(computer: Computer) -> u32 {
                 == target_output
         })
         .unwrap()
+        .to_string()
 }
 
 #[cfg(test)]

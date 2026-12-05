@@ -4,9 +4,9 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut position: i32 = 50;
-    let mut zero_count = 0;
+    let mut zero_count: u32 = 0;
 
     for line in input.lines() {
         let direction = line.as_bytes()[0];
@@ -22,10 +22,10 @@ pub fn part_one(input: &str) -> u32 {
             zero_count += 1;
         }
     }
-    zero_count
+    zero_count.to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut position: i32 = 50;
     let mut zero_count = 0;
 
@@ -45,7 +45,7 @@ pub fn part_two(input: &str) -> u32 {
             _ => {}
         }
     }
-    zero_count as u32
+    zero_count.to_string()
 }
 
 #[cfg(test)]
@@ -64,6 +64,6 @@ L1
 L99
 R14
 L82";
-        assert_eq!(part_one(test_input), 3)
+        assert_eq!(part_one(generator(test_input)), "3")
     }
 }

@@ -2,7 +2,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u64 {
+pub fn part_one(input: String) -> String {
     let mut block_chars = Vec::new();
 
     for (i, number_char) in input.chars().enumerate() {
@@ -38,10 +38,10 @@ pub fn part_one(input: &str) -> u64 {
         }
     }
 
-    checksum
+    checksum.to_string()
 }
 
-pub fn part_two(input: &str) -> u64 {
+pub fn part_two(input: String) -> String {
     let mut block_chars = Vec::new();
 
     for (i, number_char) in input.chars().enumerate() {
@@ -89,7 +89,7 @@ pub fn part_two(input: &str) -> u64 {
         }
     }
 
-    checksum
+    checksum.to_string()
 }
 
 fn find_free_space(

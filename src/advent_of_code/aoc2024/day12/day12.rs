@@ -146,17 +146,21 @@ fn flood_fill(
     })
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let regions = discover_regions(grid);
-    regions.iter().map(|r| r.price()).sum::<u32>() as u32
+    regions.iter().map(|r| r.price()).sum::<u32>().to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let regions = discover_regions(grid);
 
-    regions.iter().map(|r| r.area() * r.sides()).sum()
+    regions
+        .iter()
+        .map(|r| r.area() * r.sides())
+        .sum::<u32>()
+        .to_string()
 }
 
 #[cfg(test)]

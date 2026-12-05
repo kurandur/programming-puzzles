@@ -205,12 +205,12 @@ pub fn generator(input: &str) -> TachyonManifold {
     TachyonManifold::from_str(input)
 }
 
-pub fn part_one(mut tachyon_manifold: TachyonManifold) -> u32 {
-    tachyon_manifold.propagate_beams()
+pub fn part_one(mut tachyon_manifold: TachyonManifold) -> String {
+    tachyon_manifold.propagate_beams().to_string()
 }
 
-pub fn part_two(mut tachyon_manifold: TachyonManifold) -> u64 {
-    tachyon_manifold.count_timelines()
+pub fn part_two(mut tachyon_manifold: TachyonManifold) -> String {
+    tachyon_manifold.count_timelines().to_string()
 }
 
 #[cfg(test)]
@@ -236,7 +236,7 @@ mod tests {
 .^.^.^.^.^...^.
 ...............
 ";
-        assert_eq!(part_one(generator(test_input)), 21);
+        assert_eq!(part_one(generator(test_input)), "21");
     }
     #[test]
     fn test_part_two() {
@@ -257,6 +257,6 @@ mod tests {
 .^.^.^.^.^...^.
 ...............
 ";
-        assert_eq!(part_two(generator(test_input)), 40);
+        assert_eq!(part_two(generator(test_input)), "40");
     }
 }

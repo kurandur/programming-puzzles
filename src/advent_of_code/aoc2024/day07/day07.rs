@@ -87,7 +87,7 @@ pub fn generator(input: &str) -> Vec<Equation> {
     equations
 }
 
-pub fn part_one(input: Vec<Equation>) -> u64 {
+pub fn part_one(input: Vec<Equation>) -> String {
     let mut sum: u64 = 0;
     for equation in input {
         if is_equation_solveable_part_one(&equation) {
@@ -95,10 +95,10 @@ pub fn part_one(input: Vec<Equation>) -> u64 {
         }
     }
 
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(input: Vec<Equation>) -> u64 {
+pub fn part_two(input: Vec<Equation>) -> String {
     let mut sum: u64 = 0;
     for equation in input {
         if is_equation_solveable_part_two(&equation) {
@@ -106,7 +106,7 @@ pub fn part_two(input: Vec<Equation>) -> u64 {
         }
     }
 
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]

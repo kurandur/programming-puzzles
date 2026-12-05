@@ -153,12 +153,12 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: String) -> u64 {
-    Worksheet::from_str(&input).result()
+pub fn part_one(input: String) -> String {
+    Worksheet::from_str(&input).result().to_string()
 }
 
-pub fn part_two(input: String) -> u64 {
-    Worksheet::from_str_transposed(&input).result()
+pub fn part_two(input: String) -> String {
+    Worksheet::from_str_transposed(&input).result().to_string()
 }
 
 #[cfg(test)]
@@ -171,7 +171,7 @@ mod tests {
  45 64  387 23 
   6 98  215 314
 *   +   *   +  ";
-        assert_eq!(part_one(generator(test_input)), 4277556);
+        assert_eq!(part_one(generator(test_input)), "4277556");
     }
 
     #[test]
@@ -180,6 +180,6 @@ mod tests {
  45 64  387 23 
   6 98  215 314
 *   +   *   +  ";
-        assert_eq!(part_two(generator(test_input)), 3263827);
+        assert_eq!(part_two(generator(test_input)), "3263827");
     }
 }

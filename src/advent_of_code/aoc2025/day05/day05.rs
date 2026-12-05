@@ -76,12 +76,12 @@ pub fn generator(input: &str) -> IngredientDatabase {
     IngredientDatabase::from_str(input)
 }
 
-pub fn part_one(ingredient_database: &IngredientDatabase) -> u32 {
-    ingredient_database.fresh_ingredients()
+pub fn part_one(ingredient_database: IngredientDatabase) -> String {
+    ingredient_database.fresh_ingredients().to_string()
 }
 
-pub fn part_two(ingredient_database: &IngredientDatabase) -> u64 {
-    ingredient_database.fresh_ingredient_range_count()
+pub fn part_two(ingredient_database: IngredientDatabase) -> String {
+    ingredient_database.fresh_ingredient_range_count().to_string()
 }
 
 #[cfg(test)]
@@ -101,7 +101,7 @@ mod tests {
 11
 17
 32";
-        assert_eq!(part_one(&generator(test_input)), 3);
+        assert_eq!(part_one(generator(test_input)), "3");
     }
 
     #[test]
@@ -117,6 +117,6 @@ mod tests {
 11
 17
 32";
-        assert_eq!(part_two(&generator(test_input)), 14);
+        assert_eq!(part_two(generator(test_input)), "14");
     }
 }

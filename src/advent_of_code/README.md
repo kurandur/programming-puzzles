@@ -39,12 +39,12 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
-    u32::MAX
+pub fn part_one(input: String) -> String {
+    todo!()
 }
 
-pub fn part_two(input: &str) -> u32 {
-    u32::MAX
+pub fn part_two(input: String) -> String {
+    todo!()
 }
 
 #[cfg(test)]
@@ -60,12 +60,10 @@ The only thing that needs to be done by hand is adding the new day to the match 
 
 ```rust
 ...
-(2024, 1, 1) => aoc2024::day01::part_one(&aoc2024::day01::generator(input)),
-(2024, 1, 2) => aoc2024::day01::part_two(&aoc2024::day01::generator(input)),
+(2024, 1, 1) => aoc2024::day01::part_one(aoc2024::day01::generator(input)),
+(2024, 1, 2) => aoc2024::day01::part_two(aoc2024::day01::generator(input)),
 ...
 ```
-
-I _hopefully_ will add a macro for this.
 
 #### Running solutions
 

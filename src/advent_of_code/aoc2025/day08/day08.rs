@@ -122,11 +122,11 @@ pub fn solve_part_one(junction_boxes: Vec<JunctionBox>, connections_to_use: usiz
     (sizes[0] * sizes[1] * sizes[2]) as u32
 }
 
-pub fn part_one(junction_boxes: Vec<JunctionBox>) -> u32 {
-    solve_part_one(junction_boxes, 1000)
+pub fn part_one(junction_boxes: Vec<JunctionBox>) -> String {
+    solve_part_one(junction_boxes, 1000).to_string()
 }
 
-pub fn part_two(junction_boxes: Vec<JunctionBox>) -> u64 {
+pub fn part_two(junction_boxes: Vec<JunctionBox>) -> String {
     let junction_count = junction_boxes.len();
 
     let mut connections = Vec::new();
@@ -153,12 +153,12 @@ pub fn part_two(junction_boxes: Vec<JunctionBox>) -> u64 {
             if unions == junction_count - 1 {
                 let x1 = junction_boxes[c.a].x as i64;
                 let x2 = junction_boxes[c.b].x as i64;
-                return (x1 * x2) as u64;
+                return (x1 * x2).to_string();
             }
         }
     }
 
-    1
+    1.to_string()
 }
 
 #[cfg(test)]

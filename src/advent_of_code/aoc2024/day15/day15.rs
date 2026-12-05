@@ -298,15 +298,15 @@ pub fn generator(input: &str) -> Grid {
     grid
 }
 
-pub fn part_one(mut grid: Grid) -> u32 {
+pub fn part_one(mut grid: Grid) -> String {
     grid.move_robot();
-    grid.gps_sum()
+    grid.gps_sum().to_string()
 }
 
-pub fn part_two(mut grid: Grid) -> u32 {
+pub fn part_two(mut grid: Grid) -> String {
     grid.expand();
     grid.move_robot();
-    grid.gps_sum()
+    grid.gps_sum().to_string()
 }
 
 #[cfg(test)]
@@ -327,7 +327,7 @@ mod tests {
 #######
 
 >>>";
-        assert_eq!(part_two(generator(&test_input)), 1024)
+        assert_eq!(part_two(generator(&test_input)), "1024")
     }
 
     #[test]
@@ -341,6 +341,6 @@ mod tests {
 #######
 
 <<<";
-        assert_eq!(part_two(generator(&test_input)), 1014)
+        assert_eq!(part_two(generator(&test_input)), "1014")
     }
 }

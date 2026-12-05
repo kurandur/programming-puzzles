@@ -221,12 +221,12 @@ pub fn generator(input: &str) -> Grid {
     Grid::from_str(input)
 }
 
-pub fn part_one(grid: Grid) -> u32 {
-    grid.accessable_cells_count()
+pub fn part_one(grid: Grid) -> String {
+    grid.accessable_cells_count().to_string()
 }
 
-pub fn part_two(mut grid: Grid) -> u32 {
-    grid.remove_accessible_papers() as u32
+pub fn part_two(mut grid: Grid) -> String {
+    grid.remove_accessible_papers().to_string()
 }
 
 #[cfg(test)]
@@ -245,6 +245,6 @@ mod tests {
 @.@@@.@@@@
 .@@@@@@@@.
 @.@.@@@.@.";
-        assert_eq!(part_one(generator(test_input)), 13);
+        assert_eq!(part_one(generator(test_input)), "13");
     }
 }

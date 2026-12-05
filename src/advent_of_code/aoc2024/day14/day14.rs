@@ -32,7 +32,7 @@ fn parse_input(input: String) -> Vec<Robot> {
     robots
 }
 
-pub fn part_one(input: String) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut robots = parse_input(input);
     let grid_width: usize = 101;
     let grid_height: usize = 103;
@@ -47,7 +47,7 @@ pub fn part_one(input: String) -> u32 {
     let mid_x: u8 = (grid_width as u8) / 2;
     let mid_y: u8 = (grid_height as u8) / 2;
 
-    let mut top_left = 0;
+    let mut top_left: u32 = 0;
     let mut top_right = 0;
     let mut bottom_left = 0;
     let mut bottom_right = 0;
@@ -64,7 +64,7 @@ pub fn part_one(input: String) -> u32 {
             bottom_right += 1;
         }
     }
-    top_left * top_right * bottom_left * bottom_right
+    (top_left * top_right * bottom_left * bottom_right).to_string()
 }
 
 fn calculate_variance(
@@ -103,7 +103,7 @@ fn calculate_variance(
     (var_y, var_x)
 }
 
-pub fn part_two(input: String) -> u32 {
+pub fn part_two(input: String) -> String {
     let robots = parse_input(input);
     let grid_width: usize = 101;
     let grid_height: usize = 103;
@@ -129,7 +129,8 @@ pub fn part_two(input: String) -> u32 {
     (step_x as i64
         + ((51 as i64 * (step_y as i64 - step_x as i64).rem_euclid(grid_height as i64))
             .rem_euclid(grid_height as i64))
-            * grid_width as i64) as u32
+            * grid_width as i64)
+        .to_string()
 }
 #[cfg(test)]
 mod tests {}

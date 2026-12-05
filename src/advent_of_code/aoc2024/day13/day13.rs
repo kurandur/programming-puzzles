@@ -87,7 +87,7 @@ fn solve_claw_machine(claw_machine: ClawMachine, part_two: bool) -> Option<u64> 
     return Some((a * 3 + b) as u64);
 }
 
-pub fn part_one(input: String) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut tokens = 0;
     let claw_machines = parse_input(input, 0);
     for claw_machine in claw_machines {
@@ -95,10 +95,10 @@ pub fn part_one(input: String) -> u32 {
             tokens += solution;
         }
     }
-    tokens as u32
+    tokens.to_string()
 }
 
-pub fn part_two(input: String) -> u64 {
+pub fn part_two(input: String) -> String {
     let mut tokens: u64 = 0;
     let claw_machines = parse_input(input, 10000000000000);
     for claw_machine in claw_machines {
@@ -106,7 +106,7 @@ pub fn part_two(input: String) -> u64 {
             tokens += solution as u64;
         }
     }
-    tokens
+    tokens.to_string()
 }
 
 #[cfg(test)]

@@ -137,12 +137,12 @@ pub fn generator(input: &str) -> Floor {
     Floor::from_input(input)
 }
 
-pub fn part_one(floor: Floor) -> u64 {
-    floor.largest_area()
+pub fn part_one(floor: Floor) -> String {
+    floor.largest_area().to_string()
 }
 
-pub fn part_two(floor: Floor) -> u64 {
-    floor.largest_area_constrained()
+pub fn part_two(floor: Floor) -> String {
+    floor.largest_area_constrained().to_string()
 }
 
 #[cfg(test)]

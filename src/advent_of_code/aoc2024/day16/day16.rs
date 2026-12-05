@@ -84,7 +84,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
     let mut start = (0, 0);
@@ -102,10 +102,10 @@ pub fn part_one(input: &str) -> u32 {
 
     let score = find_lowest_score(&grid, start, end);
 
-    score
+    score.to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
     let mut start = (0, 0);
@@ -150,7 +150,7 @@ pub fn part_two(input: &str) -> u32 {
             return score + actual_score == lowest_score;
         })
         .count();
-    result as u32
+    result.to_string()
 }
 
 #[cfg(test)]

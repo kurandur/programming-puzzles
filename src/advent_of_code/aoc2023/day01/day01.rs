@@ -2,7 +2,7 @@ pub fn generator(input: &str) -> String {
     input.to_string()
 }
 
-pub fn part_one(input: &str) -> u32 {
+pub fn part_one(input: String) -> String {
     let mut sum = 0;
     for line in input.lines() {
         let numbers: Vec<_> = line.chars().filter(|c| c.is_ascii_digit()).collect();
@@ -10,10 +10,10 @@ pub fn part_one(input: &str) -> u32 {
             .parse::<u32>()
             .unwrap()
     }
-    sum
+    sum.to_string()
 }
 
-pub fn part_two(input: &str) -> u32 {
+pub fn part_two(input: String) -> String {
     let mut sum = 0;
 
     for line in input.lines() {
@@ -33,7 +33,7 @@ pub fn part_two(input: &str) -> u32 {
             .unwrap()
     }
 
-    sum
+    sum.to_string()
 }
 
 #[cfg(test)]
@@ -42,20 +42,20 @@ mod tests {
 
     #[test]
     fn test_part_one_example_one() {
-        assert_eq!(part_one("1abc2"), 12)
+        assert_eq!(part_one(generator("1abc2")), "12")
     }
 
     #[test]
     fn test_part_one_example_two() {
-        assert_eq!(part_one("pqr3stu8vwx"), 38)
+        assert_eq!(part_one(generator("pqr3stu8vwx")), "38")
     }
 
     #[test]
     fn test_part_one_example_three() {
-        assert_eq!(part_one("a1b2c3d4e5f"), 15)
+        assert_eq!(part_one(generator("a1b2c3d4e5f")), "15")
     }
     #[test]
     fn test_part_one_example_four() {
-        assert_eq!(part_one("treb7uchet"), 77)
+        assert_eq!(part_one(generator("treb7uchet")), "77")
     }
 }
