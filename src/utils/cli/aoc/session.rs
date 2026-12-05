@@ -11,7 +11,7 @@ impl SessionManager {
     pub fn new() -> Self {
         let session_token = match SessionManager::get_session_file_path() {
             Some(session_file_path) => match fs::read_to_string(&session_file_path) {
-                Ok(content) => Some(content),
+                Ok(content) => Some(content.trim().to_string()),
                 Err(_) => None,
             },
             None => None,
@@ -42,6 +42,7 @@ impl SessionManager {
     }
 
     pub fn set_session_token(&mut self, token: String) -> Result<(), std::io::Error> {
+        let token = token.trim().to_string();
         if let Some(session_file_path) = SessionManager::get_session_file_path() {
             self.session_token = Some(token.clone());
             return fs::write(session_file_path, token);

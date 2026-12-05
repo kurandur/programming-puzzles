@@ -28,6 +28,13 @@ pub fn download_input(year: u16, day: u8) -> Result<(), std::io::Error> {
         .send()
         .unwrap();
 
+    let status = response.status();
+    if !status.is_success() {
+        return Err(std::io::Error::other(format!(
+            "Failed to download input for {year} day {day}: HTTP {status}"
+        )));
+    }
+
     let mut body = String::new();
     response.read_to_string(&mut body)?;
 

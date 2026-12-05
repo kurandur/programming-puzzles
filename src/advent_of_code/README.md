@@ -69,7 +69,7 @@ The only thing that needs to be done by hand is adding the new day to the match 
 
 Before being able to run solutions you have to download your puzzle inputs.
 
-This can be automated, but before we have to save our auth token (which can be grabbed from your browsers localstorage)
+This can be automated, but before we have to save our session token.
 
 ```
 cargo run aoc session set <TOKEN>
