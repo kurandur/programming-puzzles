@@ -1,4 +1,4 @@
-use std::{collections::HashSet, fmt, u32};
+use std::{collections::HashSet, fmt};
 
 #[derive(Debug, Clone)]
 enum Direction {

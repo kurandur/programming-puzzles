@@ -1,4 +1,4 @@
-use std::{collections::HashSet, ops::RangeInclusive};
+use std::ops::RangeInclusive;
 
 pub struct IngredientDatabase {
     ranges: Vec<RangeInclusive<u64>>,
@@ -81,7 +81,9 @@ pub fn part_one(ingredient_database: IngredientDatabase) -> String {
 }
 
 pub fn part_two(ingredient_database: IngredientDatabase) -> String {
-    ingredient_database.fresh_ingredient_range_count().to_string()
+    ingredient_database
+        .fresh_ingredient_range_count()
+        .to_string()
 }
 
 #[cfg(test)]

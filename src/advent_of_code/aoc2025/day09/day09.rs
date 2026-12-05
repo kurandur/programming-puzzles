@@ -1,18 +1,9 @@
-use std::u64;
-
 #[derive(Clone, Copy)]
 struct Edge {
     x1: i32,
     y1: i32,
     x2: i32,
     y2: i32,
-}
-
-#[derive(Clone, Copy, PartialEq)]
-pub enum Tile {
-    Red,
-    Other,
-    Green,
 }
 
 fn sort(a: i32, b: i32) -> (i32, i32) {
@@ -33,15 +24,11 @@ fn rectangle_area(a: (i32, i32), b: (i32, i32)) -> u64 {
 
 pub struct Floor {
     red_tiles: Vec<(i32, i32)>,
-    width: i32,
-    height: i32,
 }
 
 impl Floor {
     pub fn from_input(input: &str) -> Self {
         let mut red_tiles = Vec::new();
-        let mut max_x = 0;
-        let mut max_y = 0;
 
         for line in input.lines() {
             let (x, y) = line.split_once(',').unwrap();
@@ -49,15 +36,9 @@ impl Floor {
             let y: i32 = y.trim().parse().unwrap();
 
             red_tiles.push((x, y));
-            max_x = max_x.max(x);
-            max_y = max_y.max(y);
         }
 
-        Self {
-            red_tiles,
-            width: max_x + 1,
-            height: max_y + 1,
-        }
+        Self { red_tiles }
     }
 
     pub fn largest_area(&self) -> u64 {
@@ -147,8 +128,6 @@ pub fn part_two(floor: Floor) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     fn test_part_one() {}
 }

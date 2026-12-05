@@ -1,5 +1,3 @@
-use std::u32;
-
 pub fn generator(input: &str) -> String {
     input.to_string()
 }

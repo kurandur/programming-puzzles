@@ -1,4 +1,4 @@
-use std::{str::FromStr, u32};
+use std::str::FromStr;
 
 struct Circuits {
     parent: Vec<usize>,

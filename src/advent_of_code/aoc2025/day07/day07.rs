@@ -1,7 +1,5 @@
 use core::fmt;
 
-use reqwest::header;
-
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Cell {
     Empty,
@@ -63,7 +61,7 @@ impl TachyonManifold {
         }
     }
 
-    pub fn cell_at(&self, row: usize, col: usize) -> Option<Cell> {
+    fn cell_at(&self, row: usize, col: usize) -> Option<Cell> {
         if row >= self.height || col >= self.width {
             None
         } else {
@@ -209,7 +207,7 @@ pub fn part_one(mut tachyon_manifold: TachyonManifold) -> String {
     tachyon_manifold.propagate_beams().to_string()
 }
 
-pub fn part_two(mut tachyon_manifold: TachyonManifold) -> String {
+pub fn part_two(tachyon_manifold: TachyonManifold) -> String {
     tachyon_manifold.count_timelines().to_string()
 }
 

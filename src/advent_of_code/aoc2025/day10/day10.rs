@@ -1,8 +1,7 @@
-use std::collections::{HashSet, VecDeque};
-
 pub struct Machine {
     lights: u32,
     buttons: Vec<u32>,
+    #[allow(dead_code)] // needed for part two, which isn't solved yet
     joltages: Vec<u32>,
 }
 
@@ -89,7 +88,7 @@ pub fn part_one(machines: Vec<Machine>) -> String {
         .to_string()
 }
 
-pub fn part_two(machines: Vec<Machine>) -> String {
+pub fn part_two(_machines: Vec<Machine>) -> String {
     todo!()
 }
 

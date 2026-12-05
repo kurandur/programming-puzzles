@@ -2,7 +2,6 @@ use std::str::FromStr;
 
 #[derive(Debug, Clone)]
 pub struct Worksheet {
-    length: usize,
     problems: Vec<Problem>,
 }
 
@@ -12,13 +11,6 @@ impl Worksheet {
     }
 
     pub fn from_str(input: &str) -> Self {
-        let length = input
-            .lines()
-            .next()
-            .unwrap_or("")
-            .split_whitespace()
-            .count();
-
         let mut problems: Vec<Problem> = input
             .lines()
             .last()
@@ -45,14 +37,13 @@ impl Worksheet {
             }
         }
 
-        Worksheet { length, problems }
+        Worksheet { problems }
     }
 
     pub fn from_str_transposed(input: &str) -> Self {
         let lines: Vec<&str> = input.lines().collect();
         if lines.is_empty() {
             return Worksheet {
-                length: 0,
                 problems: Vec::new(),
             };
         }
@@ -109,10 +100,7 @@ impl Worksheet {
             problems.push(Problem { numbers, operation });
         }
 
-        Worksheet {
-            length: problems.len(),
-            problems,
-        }
+        Worksheet { problems }
     }
 }
 

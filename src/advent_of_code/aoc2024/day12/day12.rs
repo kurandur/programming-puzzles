@@ -1,4 +1,4 @@
-use std::{collections::HashSet, hash::Hash, u32};
+use std::{collections::HashSet, hash::Hash};
 
 pub fn generator(input: &str) -> String {
     input.to_string()

@@ -1,4 +1,4 @@
-use std::{collections::VecDeque, ffi::os_str::Display, fmt};
+use std::{collections::VecDeque, fmt};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Cell {
